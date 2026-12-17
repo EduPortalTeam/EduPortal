@@ -830,6 +830,9 @@
         align-items: flex-start;
     }
 }
+[x-cloak] {
+    display: none !important;
+}
 
 
     </style>
@@ -962,6 +965,7 @@
     </section>
 
 <!-- School Search Section -->
+
 <section class="school-search py-5" id="schools">
     <div class="container">
 
@@ -981,7 +985,9 @@
 
         <div class="search-box p-4 p-lg-5">
 
-            <form action="#" method="GET">
+            <form @submit.prevent="searchSchools()"
+                  x-data="schoolSearch">
+
                 <div class="row g-3 align-items-end">
 
                     <!-- School Name -->
@@ -992,7 +998,7 @@
 
                         <input type="text"
                                class="form-control search-input"
-                               name="school"
+                               x-model="schoolName"
                                placeholder="Enter school name">
                     </div>
 
@@ -1004,7 +1010,7 @@
 
                         <input type="text"
                                class="form-control search-input"
-                               name="location"
+                               x-model="location"
                                placeholder="Enter city or area">
                     </div>
 
@@ -1014,7 +1020,8 @@
                             School Type
                         </label>
 
-                        <select class="form-select search-input" name="type">
+                        <select class="form-select search-input"
+                                x-model="schoolType">
                             <option value="">All Types</option>
                             <option>Public</option>
                             <option>Private</option>
@@ -1028,7 +1035,8 @@
                             Education Board
                         </label>
 
-                        <select class="form-select search-input" name="board">
+                        <select class="form-select search-input"
+                                x-model="board">
                             <option value="">All Boards</option>
                             <option>CBSE</option>
                             <option>ICSE</option>
@@ -1054,6 +1062,7 @@
 </section>
 
 <!-- Featured Schools Section -->
+
 <section class="featured-schools py-5" id="featured-schools">
     <div class="container">
 
@@ -1074,11 +1083,69 @@
             </a>
         </div>
 
-        <!-- School Cards -->
-        <div class="row g-4">
+        <!-- School Cards and Comparison -->
+        <div class="row g-4" x-data="schoolCompare">
+
+            <!-- Comparison Counter -->
+            <div class="col-12">
+                <div class="d-flex justify-content-end">
+                    <span class="text-secondary">
+                        Selected for comparison:
+                        <strong x-text="selectedSchools.length">0</strong> / 3
+                    </span>
+                </div>
+            </div>
+
+            <!-- Compare Selected Button -->
+            <div class="col-12 text-end"
+                 x-show="selectedSchools.length >= 2"
+                 x-cloak>
+
+                <button type="button"
+                        class="btn btn-dark px-4 py-2"
+                        @click="showComparison = true">
+                    Compare Selected Schools
+                </button>
+            </div>
+            <!-- No Results Message -->
+<div class="col-12 text-center py-5"
+     x-show="
+        !$store.schoolFilter.matches({
+            name: 'Example International School',
+            location: 'Bengaluru, Karnataka',
+            board: 'CBSE'
+        })
+        &&
+        !$store.schoolFilter.matches({
+            name: 'Green Valley Public School',
+            location: 'Mysuru, Karnataka',
+            board: 'ICSE'
+        })
+        &&
+        !$store.schoolFilter.matches({
+            name: 'Bright Future Academy',
+            location: 'Bengaluru, Karnataka',
+            board: 'State Board'
+        })
+     "
+     x-cloak>
+
+    <h5 class="text-secondary">No Schools Found</h5>
+
+    <p class="text-secondary mb-0">
+        Try changing your school name, location or education board.
+    </p>
+
+</div>
 
             <!-- School 1 -->
-            <div class="col-lg-4 col-md-6">
+            <div class="col-lg-4 col-md-6"
+                 x-show="$store.schoolFilter.matches({
+                    name: 'Example International School',
+                    location: 'Bengaluru, Karnataka',
+                    board: 'CBSE'
+                 })">
+
                 <div class="school-card">
 
                     <div class="school-image school-image-one">
@@ -1102,8 +1169,11 @@
 
                         <div class="school-card-footer">
                             <a href="#" class="details-btn">View Details</a>
-                            <button type="button" class="compare-btn">
-                                + Compare
+
+                            <button type="button"
+                                    class="compare-btn"
+                                    @click="toggleSchool('Example International School')"
+                                    x-text="isSelected('Example International School') ? '✓ Added' : '+ Compare'">
                             </button>
                         </div>
                     </div>
@@ -1112,7 +1182,13 @@
             </div>
 
             <!-- School 2 -->
-            <div class="col-lg-4 col-md-6">
+            <div class="col-lg-4 col-md-6"
+                 x-show="$store.schoolFilter.matches({
+                    name: 'Green Valley Public School',
+                    location: 'Mysuru, Karnataka',
+                    board: 'ICSE'
+                 })">
+
                 <div class="school-card">
 
                     <div class="school-image school-image-two">
@@ -1136,8 +1212,11 @@
 
                         <div class="school-card-footer">
                             <a href="#" class="details-btn">View Details</a>
-                            <button type="button" class="compare-btn">
-                                + Compare
+
+                            <button type="button"
+                                    class="compare-btn"
+                                    @click="toggleSchool('Green Valley Public School')"
+                                    x-text="isSelected('Green Valley Public School') ? '✓ Added' : '+ Compare'">
                             </button>
                         </div>
                     </div>
@@ -1146,7 +1225,13 @@
             </div>
 
             <!-- School 3 -->
-            <div class="col-lg-4 col-md-6">
+            <div class="col-lg-4 col-md-6"
+                 x-show="$store.schoolFilter.matches({
+                    name: 'Bright Future Academy',
+                    location: 'Bengaluru, Karnataka',
+                    board: 'State Board'
+                 })">
+
                 <div class="school-card">
 
                     <div class="school-image school-image-three">
@@ -1170,10 +1255,75 @@
 
                         <div class="school-card-footer">
                             <a href="#" class="details-btn">View Details</a>
-                            <button type="button" class="compare-btn">
-                                + Compare
+
+                            <button type="button"
+                                    class="compare-btn"
+                                    @click="toggleSchool('Bright Future Academy')"
+                                    x-text="isSelected('Bright Future Academy') ? '✓ Added' : '+ Compare'">
                             </button>
                         </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- School Comparison Table -->
+            <div class="col-12 mt-4"
+                 x-show="showComparison && selectedSchools.length >= 2"
+                 x-cloak>
+
+                <div class="school-card p-4">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="mb-0">School Comparison</h4>
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                @click="showComparison = false">
+                            Close
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered text-center align-middle">
+
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Details</th>
+
+                                    <template x-for="school in selectedSchools" :key="school">
+                                        <th x-text="school"></th>
+                                    </template>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <th>Education Board</th>
+
+                                    <template x-for="school in selectedSchools" :key="school">
+                                        <td x-text="getSchoolDetails(school).board"></td>
+                                    </template>
+                                </tr>
+
+                                <tr>
+                                    <th>Location</th>
+
+                                    <template x-for="school in selectedSchools" :key="school">
+                                        <td x-text="getSchoolDetails(school).location"></td>
+                                    </template>
+                                </tr>
+
+                                <tr>
+                                    <th>Facilities</th>
+
+                                    <template x-for="school in selectedSchools" :key="school">
+                                        <td x-text="getSchoolDetails(school).facilities"></td>
+                                    </template>
+                                </tr>
+                            </tbody>
+
+                        </table>
                     </div>
 
                 </div>
@@ -1183,6 +1333,7 @@
 
     </div>
 </section>
+
 
 <!-- Why Choose EduPortal Section -->
 <section class="why-eduportal py-5" id="about">
@@ -1626,8 +1777,6 @@
     <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
 </body>
 </html>
