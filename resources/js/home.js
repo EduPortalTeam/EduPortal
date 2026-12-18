@@ -1,75 +1,99 @@
+
 import Alpine from 'alpinejs';
 
 window.Alpine = Alpine;
 
 document.addEventListener('alpine:init', () => {
 
-    // Shared School Search Filter
+    // Shared school search filter
     Alpine.store('schoolFilter', {
-
         schoolName: '',
         location: '',
         board: '',
         schoolType: '',
 
         matches(school) {
-            const nameMatch = String(school.name ?? '')
-                .toLowerCase()
-                .includes(this.schoolName.toLowerCase());
+            const name = String(school.name ?? '').toLowerCase();
+            const location = String(school.location ?? '').toLowerCase();
+            const board = String(school.board ?? '').toLowerCase();
+            const type = String(school.type ?? '').toLowerCase();
 
-            const locationMatch = String(school.location ?? '')
-                .toLowerCase()
-                .includes(this.location.toLowerCase());
-
-            const boardMatch = String(school.board ?? '')
-                .toLowerCase()
-                .includes(this.board.toLowerCase());
-
-            const typeMatch = !this.schoolType ||
-                String(school.type ?? '').toLowerCase() ===
-                this.schoolType.toLowerCase();
-
-            return nameMatch && locationMatch && boardMatch && typeMatch;
+            return (
+                name.includes(this.schoolName.trim().toLowerCase()) &&
+                location.includes(this.location.trim().toLowerCase()) &&
+                board.includes(this.board.trim().toLowerCase()) &&
+                (!this.schoolType ||
+                    type === this.schoolType.trim().toLowerCase())
+            );
         }
-
     });
 
-    // School Search Component
+    // School search component
     Alpine.data('schoolSearch', () => ({
-
         schoolName: '',
         location: '',
         schoolType: '',
         board: '',
 
         searchSchools() {
-            Alpine.store('schoolFilter').schoolName = this.schoolName;
-            Alpine.store('schoolFilter').location = this.location;
-            Alpine.store('schoolFilter').board = this.board;
-            Alpine.store('schoolFilter').schoolType = this.schoolType;
-        }
+            const filter = Alpine.store('schoolFilter');
 
+            filter.schoolName = this.schoolName;
+            filter.location = this.location;
+            filter.board = this.board;
+            filter.schoolType = this.schoolType;
+        },
+
+        resetSearch() {
+            this.schoolName = '';
+            this.location = '';
+            this.schoolType = '';
+            this.board = '';
+
+            this.searchSchools();
+        }
     }));
 
-    // School Comparison Component
+    // School comparison component
     Alpine.data('schoolCompare', () => ({
 
         selectedSchools: [],
         showComparison: false,
+
+        schools: {
+            'Example International School': {
+                board: 'CBSE',
+                location: 'Bengaluru, Karnataka',
+                facilities: 'Smart Classrooms, Sports, Library'
+            },
+
+            'Green Valley Public School': {
+                board: 'ICSE',
+                location: 'Mysuru, Karnataka',
+                facilities: 'Science Lab, Transport, Library'
+            },
+
+            'Bright Future Academy': {
+                board: 'State Board',
+                location: 'Bengaluru, Karnataka',
+                facilities: 'Playground, Activities, Labs'
+            }
+        },
 
         toggleSchool(name) {
             if (this.selectedSchools.includes(name)) {
                 this.selectedSchools = this.selectedSchools.filter(
                     school => school !== name
                 );
-            } else {
-                if (this.selectedSchools.length >= 3) {
-                    alert('You can compare a maximum of 3 schools.');
-                    return;
-                }
-
-                this.selectedSchools.push(name);
+                return;
             }
+
+            if (this.selectedSchools.length >= 3) {
+                alert('You can compare a maximum of 3 schools.');
+                return;
+            }
+
+            this.selectedSchools.push(name);
         },
 
         isSelected(name) {
@@ -77,27 +101,11 @@ document.addEventListener('alpine:init', () => {
         },
 
         getSchoolDetails(name) {
-            const schools = {
-                'Example International School': {
-                    board: 'CBSE',
-                    location: 'Bengaluru, Karnataka',
-                    facilities: 'Smart Classrooms, Sports, Library'
-                },
-
-                'Green Valley Public School': {
-                    board: 'ICSE',
-                    location: 'Mysuru, Karnataka',
-                    facilities: 'Science Lab, Transport, Library'
-                },
-
-                'Bright Future Academy': {
-                    board: 'State Board',
-                    location: 'Bengaluru, Karnataka',
-                    facilities: 'Playground, Activities, Labs'
-                }
+            return this.schools[name] ?? {
+                board: 'Not available',
+                location: 'Not available',
+                facilities: 'Not available'
             };
-
-            return schools[name];
         }
 
     }));
