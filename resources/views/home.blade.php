@@ -228,6 +228,11 @@
                                 class="btn search-btn w-100">
                             Search Schools
                         </button>
+                        <button type="button"
+                                class="btn btn-outline-secondary w-100 mt-2"
+                                @click="resetSearch()">
+                            Clear Filters
+                        </button>
                     </div>
 
                 </div>
