@@ -42,6 +42,9 @@ EduPortal aims to solve this problem by providing a centralized platform where p
 
 The platform also aims to help educational institutions showcase their facilities, academic offerings, and other important information.
 
+EduPortal is designed with a user-centric approach, ensuring that parents can access important school information through a simple and organized interface.
+
+
 **EduPortal brings parents and schools closer through a simple and organized digital experience.**
 
 ---
