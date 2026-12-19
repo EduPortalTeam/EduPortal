@@ -841,42 +841,126 @@
                 <div class="contact-form-box">
                     <h4>Send Us a Message</h4>
 
-                    <form action="#" method="POST">
+                    {{-- Non-JavaScript fallback feedback (server rendered) --}}
+                    @if (session('contact_success'))
+                        <div class="alert alert-success" role="alert">
+                            {{ session('contact_success') }}
+                            @if (session('contact_reference'))
+                                <br>Your reference number: <strong>{{ session('contact_reference') }}</strong>
+                            @endif
+                        </div>
+                    @endif
+                    @if (session('contact_error'))
+                        <div class="alert alert-danger" role="alert">{{ session('contact_error') }}</div>
+                    @endif
+
+                    <form action="{{ route('contact.store') }}" method="POST" novalidate
+                        x-data="contactForm" @submit.prevent="submit($el)">
+                        @csrf
+
+                        {{-- Honeypot: hidden from people, irresistible to bots --}}
+                        <div style="position:absolute;left:-9999px;" aria-hidden="true">
+                            <label for="contact-website">Leave this field empty</label>
+                            <input type="text" id="contact-website" name="website"
+                                tabindex="-1" autocomplete="off">
+                        </div>
+                        {{-- Signed render time, used for bot timing checks --}}
+                        <input type="hidden" name="form_token"
+                            value="{{ \App\Services\Contact\SpamGuard::issueToken() }}">
+
+                        {{-- Live status message (JS) --}}
+                        <div x-cloak x-show="status.message" class="alert"
+                            :class="status.type === 'success' ? 'alert-success' : 'alert-danger'"
+                            role="alert" aria-live="polite">
+                            <span x-text="status.message"></span>
+                            <template x-if="status.reference">
+                                <span><br>Your reference number:
+                                    <strong x-text="status.reference"></strong></span>
+                            </template>
+                        </div>
 
                         <div class="row g-3">
 
                             <div class="col-md-6">
-                                <label class="form-label">Full Name</label>
-                                <input type="text" class="form-control"
+                                <label class="form-label" for="contact-name">Full Name</label>
+                                <input type="text" id="contact-name" name="name"
+                                    class="form-control @error('name') is-invalid @enderror"
+                                    :class="{ 'is-invalid': errors.name }"
+                                    value="{{ old('name') }}" maxlength="100" required
                                     placeholder="Enter your name">
+                                <div class="invalid-feedback d-block" x-cloak x-show="errors.name"
+                                    x-text="errors.name"></div>
+                                @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label">Email Address</label>
-                                <input type="email" class="form-control"
+                                <label class="form-label" for="contact-email">Email Address</label>
+                                <input type="email" id="contact-email" name="email"
+                                    class="form-control @error('email') is-invalid @enderror"
+                                    :class="{ 'is-invalid': errors.email }"
+                                    value="{{ old('email') }}" maxlength="255" required
                                     placeholder="Enter your email">
+                                <div class="invalid-feedback d-block" x-cloak x-show="errors.email"
+                                    x-text="errors.email"></div>
+                                @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
                             </div>
 
-                            <div class="col-12">
-                                <label class="form-label">Subject</label>
-                                <select class="form-select">
-                                    <option value="">Select a subject</option>
-                                    <option>School Enquiry</option>
-                                    <option>List My School</option>
-                                    <option>General Question</option>
-                                    <option>Other</option>
+                            <div class="col-md-6">
+                                <label class="form-label" for="contact-phone">Phone Number (optional)</label>
+                                <input type="tel" id="contact-phone" name="phone"
+                                    class="form-control @error('phone') is-invalid @enderror"
+                                    :class="{ 'is-invalid': errors.phone }"
+                                    value="{{ old('phone') }}" maxlength="20"
+                                    placeholder="Enter your phone number">
+                                <div class="invalid-feedback d-block" x-cloak x-show="errors.phone"
+                                    x-text="errors.phone"></div>
+                                @error('phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label" for="contact-category">Category</label>
+                                <select id="contact-category" name="category"
+                                    class="form-select @error('category') is-invalid @enderror"
+                                    :class="{ 'is-invalid': errors.category }" required>
+                                    <option value="">Select a category</option>
+                                    @foreach (\App\Enums\EnquiryCategory::options() as $value => $label)
+                                        <option value="{{ $value }}" @selected(old('category') === $value)>{{ $label }}</option>
+                                    @endforeach
                                 </select>
+                                <div class="invalid-feedback d-block" x-cloak x-show="errors.category"
+                                    x-text="errors.category"></div>
+                                @error('category')<div class="invalid-feedback">{{ $message }}</div>@enderror
                             </div>
 
                             <div class="col-12">
-                                <label class="form-label">Message</label>
-                                <textarea class="form-control" rows="5"
-                                    placeholder="Write your message here..."></textarea>
+                                <label class="form-label" for="contact-subject">Subject</label>
+                                <input type="text" id="contact-subject" name="subject"
+                                    class="form-control @error('subject') is-invalid @enderror"
+                                    :class="{ 'is-invalid': errors.subject }"
+                                    value="{{ old('subject') }}" maxlength="150" required
+                                    placeholder="What is your message about?">
+                                <div class="invalid-feedback d-block" x-cloak x-show="errors.subject"
+                                    x-text="errors.subject"></div>
+                                @error('subject')<div class="invalid-feedback">{{ $message }}</div>@enderror
                             </div>
 
                             <div class="col-12">
-                                <button type="button" class="contact-submit-btn">
-                                    Send Message →
+                                <label class="form-label" for="contact-message">Message</label>
+                                <textarea id="contact-message" name="message" rows="5"
+                                    class="form-control @error('message') is-invalid @enderror"
+                                    :class="{ 'is-invalid': errors.message }"
+                                    maxlength="5000" required
+                                    placeholder="Write your message here...">{{ old('message') }}</textarea>
+                                <div class="invalid-feedback d-block" x-cloak x-show="errors.message"
+                                    x-text="errors.message"></div>
+                                @error('message')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+
+                            <div class="col-12">
+                                <button type="submit" class="contact-submit-btn"
+                                    :disabled="loading" :aria-busy="loading">
+                                    <span x-show="!loading">Send Message →</span>
+                                    <span x-cloak x-show="loading">Sending...</span>
                                 </button>
                             </div>
 
