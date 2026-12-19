@@ -13,6 +13,7 @@ Our goal is to make school discovery more transparent, accessible, and convenien
 - [About the Project](#-about-the-project)
 - [Project Objectives](#-project-objectives)
 - [Key Features](#-key-features)
+- [Search and Filter Workflow](#-search-and-filter-workflow)
 - [Technology Stack](#-technology-stack)
 - [Project Architecture](#-project-architecture)
 - [Project Structure](#-project-structure)
@@ -21,10 +22,13 @@ Our goal is to make school discovery more transparent, accessible, and convenien
 - [Running the Application](#-running-the-application)
 - [Database Setup](#-database-setup)
 - [Development Workflow](#-development-workflow)
+- [Testing and Verification](#-testing-and-verification)
 - [Future Enhancements](#-future-enhancements)
 - [Contributing](#-contributing)
 - [Team](#-team)
 - [License](#-license)
+- [Security Guidelines](#-security-guidelines)
+- [Support the Project](#-support-the-project)
 
 ---
 
@@ -73,6 +77,8 @@ EduPortal is designed with a user-centric approach, ensuring that parents can ac
 - Filter schools based on location.
 - Explore schools based on education boards.
 - Browse different school categories.
+- Apply multiple filters together to narrow down school results.
+- Clear all applied filters to start a new search.
 
 ### 3. School Comparison
 - Compare multiple schools.
@@ -92,6 +98,21 @@ A dedicated section for schools interested in listing their institutions on EduP
 Provides a way for users to reach the EduPortal team.
 
 > Note: Features are being developed incrementally. Availability of individual features depends on the current development stage.
+
+## 🔎 Search and Filter Workflow
+
+EduPortal provides a school search interface that helps users find schools based on their preferences.
+
+Users can refine their search using the following filters:
+
+- **School Name:** Search for a school using its name.
+- **Location:** Filter schools based on their location.
+- **Education Board:** Select the preferred education board.
+- **School Type:** Filter schools based on their category or type.
+- **Combined Filters:** Apply multiple filters together to narrow down the results.
+- **Clear Filters:** Reset all selected filters and start a fresh search.
+
+The frontend uses Alpine.js to manage filter values and synchronize the search criteria across the school discovery interface.
 
 ---
 
@@ -507,6 +528,28 @@ Wait for review and approval before merging.
 
 ---
 
+## 🧪 Testing and Verification
+
+After making changes, verify that the application works as expected.
+
+### School Search and Filters
+
+- [ ] Search for schools using their names.
+- [ ] Filter schools by location.
+- [ ] Filter schools by education board.
+- [ ] Filter schools by school type.
+- [ ] Apply multiple filters together.
+- [ ] Use the Clear Filters button to reset the search.
+- [ ] Verify that the search interface works correctly after resetting filters.
+
+### Frontend Build
+
+Run the following command to check the frontend build:
+
+```bash
+npm run build
+```
+
 ## 👥 Team Collaboration Guidelines
 
 To keep development organized:
@@ -588,7 +631,7 @@ Please follow the project's coding standards and existing directory structure.
 
 A collaborative development project focused on building a convenient and accessible school discovery platform.
 
-**Repository:**  
+**Repository:**
 https://github.com/NaveenRoyallll/Education_Portal
 
 ---
