@@ -1,0 +1,17 @@
+{
+  "services": {
+    "laravel": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "laravel"
+      }
+    }
+  ]
+}
