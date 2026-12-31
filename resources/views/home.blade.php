@@ -12,7 +12,7 @@
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     @vite(['resources/css/home.css', 'resources/js/home.js'])
 </head>
 
@@ -140,6 +140,89 @@
             </div>
         </div>
     </section>
+
+<!-- AI Conversational Search -->
+<section class="ai-chat-section py-5" id="ai-assistant">
+    <div class="container">
+
+        <div class="text-center mb-4">
+            <span class="section-label">EDUPORTAL AI ASSISTANT</span>
+            <h2 class="section-heading mt-2">
+                Find Your Ideal Institution
+            </h2>
+            <p class="text-secondary">
+                Tell us what you are looking for. Our AI assistant
+                will understand your requirements.
+            </p>
+        </div>
+
+        <div class="ai-chat-box" x-data="chatbot">
+
+            <div class="ai-chat-header">
+                <div>
+                    <h5 class="mb-1">🎓 EduPortal AI</h5>
+                    <small>Educational discovery assistant</small>
+                </div>
+                <span class="ai-online-status">● Online</span>
+            </div>
+
+            <div class="ai-chat-messages" x-ref="messages">
+
+                <template x-for="(message, index) in messages"
+                          :key="index">
+                    <div class="chat-message"
+                         :class="message.role === 'user'
+                            ? 'user-message' : 'assistant-message'">
+
+                        <div class="chat-bubble"
+                             x-text="message.content">
+                        </div>
+                    </div>
+                </template>
+
+                <div class="chat-message assistant-message"
+                     x-show="loading">
+                    <div class="chat-bubble typing-indicator">
+                        AI is thinking...
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="ai-chat-error"
+                 x-show="error"
+                 x-text="error"
+                 x-cloak>
+            </div>
+
+            <form class="ai-chat-input"
+                  @submit.prevent="sendMessage()">
+
+                <input type="text"
+                       class="form-control"
+                       x-model="input"
+                       placeholder="Example: I need a CBSE school in Bengaluru..."
+                       :disabled="loading"
+                       maxlength="2000"
+                       autocomplete="off">
+
+                <button type="submit"
+                        class="btn btn-primary"
+                        :disabled="loading || !input.trim()">
+                    Send
+                </button>
+
+            </form>
+
+            <div class="text-center mt-2">
+                <small class="text-secondary">
+                    AI-generated responses may need verification.
+                </small>
+            </div>
+
+        </div>
+    </div>
+</section>
 
 <!-- School Search Section -->
 

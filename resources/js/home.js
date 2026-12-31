@@ -110,6 +110,106 @@ document.addEventListener('alpine:init', () => {
 
     }));
 
+
+// AI Conversational Chatbot
+Alpine.data('chatbot', () => ({
+
+    input: '',
+    loading: false,
+    error: '',
+
+    messages: [
+        {
+            role: 'assistant',
+            content: 'Hello! Welcome to EduPortal. I can help you discover educational institutions. What are you looking for?'
+        }
+    ],
+
+    async sendMessage() {
+
+        const message = this.input.trim();
+
+        if (!message || this.loading) {
+            return;
+        }
+
+        this.error = '';
+        this.input = '';
+
+        // Add user's message to conversation
+        this.messages.push({
+            role: 'user',
+            content: message
+        });
+
+        this.loading = true;
+
+        this.scrollToBottom();
+
+        try {
+
+            // Send the last 10 conversation messages
+            const conversation = this.messages
+                .slice(-10)
+                .map(item => ({
+                    role: item.role,
+                    content: item.content
+                }));
+
+            const response = await fetch('/chatbot/message', {
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': document.querySelector(
+                        'meta[name="csrf-token"]'
+                    ).content
+                },
+
+                body: JSON.stringify({
+                    messages: conversation
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || 'Unable to get an AI response.'
+                );
+            }
+
+            this.messages.push({
+                role: 'assistant',
+                content: data.reply
+            });
+
+        } catch (error) {
+
+            this.error = error.message ||
+                'Something went wrong. Please try again.';
+
+        } finally {
+
+            this.loading = false;
+            this.scrollToBottom();
+
+        }
+    },
+
+    scrollToBottom() {
+
+        this.$nextTick(() => {
+            this.$refs.messages.scrollTop =
+                this.$refs.messages.scrollHeight;
+        });
+
+    }
+
+}));
+
     // Contact form (AJAX submit with server-side validation errors)
     Alpine.data('contactForm', () => ({
 
