@@ -1,4 +1,4 @@
-import { initializeApp } from 'firebase/app';
+import { initializeApp, getApps } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 
 // Firebase configuration from Laravel environment variables
@@ -11,10 +11,20 @@ const firebaseConfig = {
     appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
+const missingConfiguration = Object.entries(firebaseConfig)
+    .filter(([, value]) => !value)
+    .map(([key]) => `VITE_FIREBASE_${key.replace(/[A-Z]/g, (letter) => `_${letter}`).toUpperCase()}`);
+
+export const firebaseConfigured = missingConfiguration.length === 0;
+export const firebaseConfigurationMessage = firebaseConfigured
+    ? ''
+    : `Firebase is not configured. Set ${missingConfiguration.join(', ')} in .env and rebuild the frontend.`;
+
+const app = firebaseConfigured
+    ? (getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig))
+    : null;
 
 // Initialize Firebase Authentication
-export const auth = getAuth(app);
+export const auth = app ? getAuth(app) : null;
 
 export default app;
