@@ -1,0 +1,8 @@
+@extends('layouts.app')
+
+@section('title', $category['name'].' | BangaloreEducation.com')
+
+@section('content')
+<section class="page-hero"><div class="container"><x-breadcrumbs :items="[['label' => 'Home', 'url' => route('home')], ['label' => 'Categories', 'url' => route('site.categories')], ['label' => $category['name']]]" /><span class="section-kicker">EDUCATION CATEGORY · BANGALORE</span><h1>{{ $category['name'] }}</h1><p>{{ $category['description'] }}</p><span class="page-status"><span class="status-dot"></span> Category interface · provider data pending</span></div></section>
+<section class="section-block page-content"><div class="container"><div class="category-detail-layout"><div><span class="section-kicker">YOUR NEXT STEP</span><h2>Explore {{ strtolower($category['name']) }}.</h2><p>Use the directory filters to narrow by subcategory and locality. Verified provider profiles will appear once listing data is available.</p><a class="btn btn-dark" href="{{ route('site.search', ['category' => $category['slug']]) }}">Search this category &rarr;</a></div><div class="category-detail-card"><span class="category-number">BANGALORE EDUCATION</span><span class="category-detail-mark">{{ strtoupper(substr($category['name'], 0, 2)) }}</span><strong>Browse subcategories</strong><ul class="subcategory-list">@foreach ($category['subcategories'] as $subcategory)<li>{{ $subcategory }}</li>@endforeach</ul><a href="{{ route('site.institutions') }}">Browse the directory &rarr;</a></div></div><div class="content-note mt-5">This page does not contain institution-specific data or ratings. Details will be provided through verified profiles.</div></div></section>
+@endsection
