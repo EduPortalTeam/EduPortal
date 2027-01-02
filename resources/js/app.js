@@ -85,31 +85,98 @@ Alpine.data('demoSession', () => ({
 Alpine.data('eduAssist', () => ({
     open: false,
     draft: '',
-    messages: [{ from: 'assistant', text: 'Hello, I’m EduAssist. I can help you compare education options around Bengaluru. This is a frontend demo, so details below are illustrative.' }],
-    suggestions: ['Compare two schools', 'Find colleges near my location', 'Compare fees', 'Find a school with a particular board', 'Compare courses and facilities', 'Help me shortlist institutions'],
-    compareSamples: false,
-    send(text = this.draft) {
+    loading: false,
+    error: '',
+
+    messages: [
+        {
+            role: 'assistant',
+            content: 'Hello! I’m EduAssist. I can help you explore educational institutions. What are you looking for?'
+        }
+    ],
+
+    suggestions: [
+        'Find a CBSE school in Bengaluru',
+        'I am looking for engineering colleges',
+        'Find colleges near Whitefield',
+        'Help me shortlist institutions'
+    ],
+
+    async send(text = this.draft) {
         const question = text.trim();
-        if (!question) return;
-        this.messages.push({ from: 'user', text: question });
+
+        if (!question || this.loading) return;
+
+        this.error = '';
         this.draft = '';
-        this.compareSamples = /compar|shortlist|fees|facilit|board/i.test(question);
-        this.messages.push({ from: 'assistant', text: this.compareSamples
-            ? 'I can prepare a comparison view. These sample rows do not describe real institutions or verified fees.'
-            : 'Try sharing an education type or Bengaluru locality. This demo does not use live institution data.' });
+
+        this.messages.push({
+            role: 'user',
+            content: question
+        });
+
+        this.loading = true;
+        this.scrollToBottom();
+
+        try {
+            const conversation = this.messages
+                .slice(-10)
+                .map(message => ({
+                    role: message.role,
+                    content: message.content
+                }));
+
+            const response = await fetch('/chatbot/message', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': document.querySelector(
+                        'meta[name="csrf-token"]'
+                    )?.content ?? ''
+                },
+                body: JSON.stringify({
+                    messages: conversation
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || 'Unable to get an AI response. Please try again.'
+                );
+            }
+
+            this.messages.push({
+                role: 'assistant',
+                content: data.reply
+            });
+
+        } catch (error) {
+            this.error = error.message ||
+                'The AI assistant is temporarily unavailable. Please try again.';
+        } finally {
+            this.loading = false;
+            this.scrollToBottom();
+        }
     },
+
     chooseSuggestion(question) {
         this.send(question);
     },
-    saveSample(id) {
-        const ids = readBrowserIds('bangaloreeducation.compare');
-        if (!ids.includes(id) && ids.length < 3) {
-            writeBrowserIds('bangaloreeducation.compare', [...ids, id]);
-        }
-        window.location.assign('/compare');
-    },
-}));
 
+    scrollToBottom() {
+        this.$nextTick(() => {
+            const messagesBox = this.$refs.messages;
+
+            if (messagesBox) {
+                messagesBox.scrollTop = messagesBox.scrollHeight;
+            }
+        });
+    }
+}));
 const readBrowserIds = (key) => {
     try {
         const value = JSON.parse(window.localStorage.getItem(key) || '[]');
