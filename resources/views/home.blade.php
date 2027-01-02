@@ -1,142 +1,44 @@
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@section('title', 'BangaloreEducation.com | Your Complete Educational Discovery Platform in Bangalore')
 
-    <title>EduPortal | Find the Right School</title>
+@section('content')
+    @php
+        $categories = array_slice(config('education.categories'), 0, 8);
+        $localities = ['Indiranagar', 'Whitefield', 'Jayanagar', 'Koramangala', 'Hebbal', 'Yelahanka'];
+    @endphp
 
-    <!-- Bootstrap 5.3 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    @vite(['resources/css/home.css', 'resources/js/home.js'])
-</head>
-
-<body>
-
-    <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg sticky-top">
-        <div class="container">
-
-            <!-- Brand -->
-            <a class="brand-name" href="/">
-                Edu<span>Portal.</span>
-            </a>
-
-            <!-- Mobile Menu -->
-            <button class="navbar-toggler" type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#mainNavbar">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <!-- Navigation Links -->
-            <div class="collapse navbar-collapse" id="mainNavbar">
-
-                <ul class="navbar-nav mx-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="/">Home</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#schools">Explore Schools</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#compare">Compare</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">About Us</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contact">Contact</a>
-                    </li>
-                </ul>
-
-                <!-- Account Actions -->
-                <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
-                    <a href="#" class="btn login-btn">Login</a>
-                    <a href="#" class="school-btn">List Your School</a>
+    <section class="hero-section">
+        <div class="container hero-container">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-6 hero-copy">
+                    <div class="eyebrow"><span class="eyebrow-line"></span> BANGALORE, LEARNING, CONNECTED</div>
+                    <h1>Find a learning path that <span>feels right.</span></h1>
+                    <p class="hero-tagline">Your Complete Educational Discovery Platform in Bangalore.</p>
+                    <p class="hero-description">Explore schools, colleges, courses and education services across Bangalore, all in one considered place.</p>
+                    <div class="hero-actions"><a class="btn btn-dark btn-lg" href="{{ route('site.institutions') }}">Explore education <span aria-hidden="true">↗</span></a><button class="quiet-link btn btn-link" type="button" data-bs-toggle="modal" data-bs-target="#howBangaloreEducationWorks">How it works <span aria-hidden="true">→</span></button></div>
+                    <div class="hero-footnote"><span class="mini-mark">B</span><span>Made for every stage of the Bangalore learning journey</span></div>
                 </div>
-
+                <div class="col-lg-6">
+                    <div class="hero-art" aria-label="Abstract architectural illustration">
+                        <div class="art-sun"></div><div class="art-block art-block-one"></div><div class="art-block art-block-two"></div><div class="art-block art-block-three"></div><div class="art-line"></div>
+                        <div class="art-caption"><span class="art-caption-mark">BE</span><span>Room to find<br>your next step.</span><span class="art-caption-arrow">↗</span></div>
+                        <div class="art-note">EDUCATION, IN THE CITY</div>
+                    </div>
+                </div>
             </div>
+            <x-education-search />
         </div>
-    </nav>
+        <div class="hero-index" aria-hidden="true">12°58' N · 77°35' E</div>
+    </section>
 
-
-    <!-- Hero Section -->
-    <section class="hero">
+    <section class="section-block category-section" id="categories">
         <div class="container">
-            <div class="row align-items-center">
-
-                <!-- Hero Content -->
-                <div class="col-lg-6">
-
-                    <span class="hero-tag">
-                        DISCOVER. EXPLORE. CHOOSE.
-                    </span>
-
-                    <h1>
-                        Find the Right School
-                        for Your Child's
-                        <span>Bright Future.</span>
-                    </h1>
-
-                    <p>
-                        Every child deserves the right learning environment.
-                        Discover schools, explore facilities and compare
-                        educational opportunities — all in one place.
-                    </p>
-
-                    <div class="d-flex flex-wrap gap-3 mt-4">
-                        <a href="#schools" class="primary-btn">
-                            Explore Schools →
-                        </a>
-
-                        <a href="#compare" class="secondary-btn">
-                            Compare Schools
-                        </a>
-                    </div>
-
-                </div>
-
-                <!-- Hero Visual Placeholder -->
-                <div class="col-lg-6">
-                    <div class="hero-visual">
-
-                        <div class="visual-card">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <h5>Find Your School</h5>
-                                <span>🎓</span>
-                            </div>
-
-                            <p class="text-secondary small">
-                                Explore educational opportunities near you.
-                            </p>
-
-                            <div class="visual-line"></div>
-                            <div class="visual-line" style="width: 80%;"></div>
-                            <div class="visual-line" style="width: 60%;"></div>
-
-                            <div class="mt-4">
-                                <span class="badge text-bg-light p-2">
-                                    Explore Schools
-                                </span>
-                                <span class="badge text-bg-light p-2">
-                                    Compare
-                                </span>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
+            <div class="section-head"><div><span class="section-kicker">A PLACE TO BEGIN</span><h2>Explore by education type</h2><p>From a first classroom to a new professional direction.</p></div><a class="text-link" href="{{ route('site.categories') }}">All categories <span>↗</span></a></div>
+            <div class="row g-3">
+                @foreach ($categories as $category)
+                    <div class="col-sm-6 col-lg-3"><x-category-card :category="$category" :index="$loop->index" /></div>
+                @endforeach
             </div>
         </div>
     </section>
@@ -167,26 +69,18 @@
             </div>
 
             <div class="ai-chat-messages" x-ref="messages">
-
-                <template x-for="(message, index) in messages"
-                          :key="index">
+                <template x-for="(message, index) in messages" :key="index">
                     <div class="chat-message"
-                         :class="message.role === 'user'
-                            ? 'user-message' : 'assistant-message'">
-
-                        <div class="chat-bubble"
-                             x-text="message.content">
-                        </div>
+                         :class="message.role === 'user' ? 'user-message' : 'assistant-message'">
+                        <div class="chat-bubble" x-text="message.content"></div>
                     </div>
                 </template>
 
-                <div class="chat-message assistant-message"
-                     x-show="loading">
+                <div class="chat-message assistant-message" x-show="loading">
                     <div class="chat-bubble typing-indicator">
                         AI is thinking...
                     </div>
                 </div>
-
             </div>
 
             <div class="ai-chat-error"
@@ -195,9 +89,7 @@
                  x-cloak>
             </div>
 
-            <form class="ai-chat-input"
-                  @submit.prevent="sendMessage()">
-
+            <form class="ai-chat-input" @submit.prevent="sendMessage()">
                 <input type="text"
                        class="form-control"
                        x-model="input"
@@ -211,7 +103,6 @@
                         :disabled="loading || !input.trim()">
                     Send
                 </button>
-
             </form>
 
             <div class="text-center mt-2">
@@ -224,914 +115,47 @@
     </div>
 </section>
 
-<!-- School Search Section -->
-
-<section class="school-search py-5" id="schools">
-    <div class="container">
-
-        <div class="text-center mb-4">
-            <span class="text-secondary fw-semibold small">
-                START YOUR SEARCH
-            </span>
-
-            <h2 class="fw-bold mt-2">
-                Find Schools That Fit Your Needs
-            </h2>
-
-            <p class="text-secondary">
-                Search and discover schools based on your preferences.
-            </p>
+    <section class="section-block featured-section" id="institutions">
+        <div class="container">
+            <div class="section-head"><div><span class="section-kicker">FEATURED EDUCATION INSTITUTIONS</span><h2>Find a place to learn</h2><p>Browse providers and compare the details that matter to you.</p></div><a class="text-link" href="{{ route('site.institutions') }}">Open directory <span>↗</span></a></div>
+            <div class="row g-3">
+                @foreach ([['01', 'School education', 'Indiranagar'], ['02', 'Degree colleges', 'Whitefield'], ['03', 'Engineering & technology', 'Jayanagar']] as [$number, $type, $area])
+                    <div class="col-md-6 col-xl-4"><article class="demo-listing-card"><div class="demo-listing-art"><span>{{ $number }}</span><small>ILLUSTRATIVE UI SAMPLE</small></div><div class="demo-listing-body"><span class="demo-label">DEMO LISTING · NOT A REAL INSTITUTION</span><h2>Demo listing {{ $number }}</h2><p>{{ $type }} · {{ $area }} (sample)</p><a class="btn btn-outline-dark" href="{{ route('site.institutions') }}">Browse directory</a></div></article></div>
+                @endforeach
+            </div>
+            <p class="content-note"><span aria-hidden="true">ⓘ</span> These clearly labelled samples show the institution card layout only. No real institution, rating or review information is presented.</p>
         </div>
+    </section>
 
-        <div class="search-box p-4 p-lg-5">
+    <section class="home-status-section"><div class="container"><div class="home-status-grid"><article><span class="section-kicker">TOP-RATED INSTITUTIONS</span><h2>Ratings will appear with verified reviews.</h2><p>No institution scores are published until real reviews are received and moderated.</p><a href="{{ route('site.reviews') }}">How reviews work <span>↗</span></a></article><article><span class="section-kicker">NEWLY REGISTERED</span><h2>Browse recently published profiles.</h2><p>New registration data is not connected yet; no listing count is displayed.</p><a href="{{ route('site.institutions') }}">Open institution directory <span>↗</span></a></article></div></div></section>
 
-            <form @submit.prevent="searchSchools()"
-                  x-data="schoolSearch">
+    <section class="locality-section section-block">
+        <div class="container"><div class="locality-layout"><div><span class="section-kicker">CLOSER TO HOME</span><h2>Explore Bangalore<br>neighbourhood by neighbourhood.</h2><p>Browse education options around the places you know.</p><a class="text-link" href="{{ route('site.localities') }}">View all localities <span>↗</span></a></div><div class="locality-list">@foreach ($localities as $index => $locality)<a href="{{ route('site.localities', ['area' => $locality]) }}"><span class="locality-count">0{{ $index + 1 }}</span><span>{{ $locality }}</span><span class="locality-arrow">↗</span></a>@endforeach</div></div></div>
+    </section>
 
-                <div class="row g-3 align-items-end">
+    <section class="section-block course-section">
+        <div class="container"><div class="section-head"><div><span class="section-kicker">LEARN SOMETHING NEW</span><h2>Courses, classes & services</h2><p>Education includes every way we choose to grow.</p></div><a class="text-link" href="{{ route('site.courses') }}">Explore learning <span>↗</span></a></div><div class="course-strip"><a href="{{ route('site.courses', ['type' => 'it-training']) }}"><span>01</span><strong>IT & technology training</strong><i>↗</i></a><a href="{{ route('site.courses', ['type' => 'tuition']) }}"><span>02</span><strong>Tuition & academic support</strong><i>↗</i></a><a href="{{ route('site.courses', ['type' => 'vocational']) }}"><span>03</span><strong>Vocational & career skills</strong><i>↗</i></a><a href="{{ route('site.courses', ['type' => 'coaching']) }}"><span>04</span><strong>Coaching & exam preparation</strong><i>↗</i></a></div></div>
+    </section>
 
-                    <!-- School Name -->
-                    <div class="col-lg-3 col-md-6">
-                        <label class="form-label fw-semibold">
-                            School Name
-                        </label>
+    <section class="updates-band section-block">
+        <div class="container"><div class="updates-grid"><article class="update-panel"><div class="panel-top"><span class="section-kicker">FROM THE LEARNING DESK</span><span class="panel-symbol">↗</span></div><h2>Education updates,<br>when they matter.</h2><p>Admissions information, education news and useful city updates in one place.</p><a class="text-link" href="{{ route('site.updates') }}">Browse updates <span>↗</span></a><span class="empty-preview">New updates will appear here when published.</span></article><article class="event-panel"><div class="panel-top"><span class="section-kicker">MAKE A DATE</span><span class="calendar-mark">CALENDAR</span></div><h2>Admissions & upcoming events</h2><p>Keep an eye on open days, application windows and education events across Bangalore.</p><a class="btn btn-outline-dark" href="{{ route('site.events') }}">Explore the calendar <span>↗</span></a><div class="event-line"><span>EVENTS</span><span>Published dates will be listed here</span></div></article></div></div>
+    </section>
 
-                        <input type="text"
-                               class="form-control search-input"
-                               x-model="schoolName"
-                               placeholder="Enter school name">
-                    </div>
+    <section class="section-block articles-preview-section"><div class="container"><div class="section-head"><div><span class="section-kicker">GUIDES FOR YOUR NEXT STEP</span><h2>Education & career guidance</h2><p>Helpful articles will be published here after editorial content is available.</p></div><a class="text-link" href="{{ route('site.articles') }}">Browse articles <span>↗</span></a></div><div class="article-empty"><span class="article-empty-mark">B/E</span><div><strong>No articles published yet</strong><p>We’ll feature education guides, admissions explainers and career resources here.</p></div></div></div></section>
 
-                    <!-- Location -->
-                    <div class="col-lg-3 col-md-6">
-                        <label class="form-label fw-semibold">
-                            Location
-                        </label>
+    <section class="section-block sponsored-section">
+        <div class="container"><div class="section-head"><div><span class="section-kicker">SPONSORED SPACES</span><h2>Education advertising, clearly labelled.</h2><p>Registered providers and external advertisers have separate placement types.</p></div><a class="text-link" href="{{ route('site.advertise') }}">Advertise with us <span>↗</span></a></div><div class="sponsored-types"><article><span class="sponsored-label">SPONSORED · REGISTERED CLIENT</span><h3>Institution placements</h3><p>Promoted profiles from registered education providers will appear in this space.</p><span class="placement-state">No registered client advertisements published</span></article><article><span class="sponsored-label">ADVERTISEMENT · EXTERNAL</span><h3>External education partners</h3><p>External organisation placements will be identified separately from institution listings.</p><span class="placement-state">External advertisement service pending</span></article></div><p class="content-note">Paid content will keep a visible Sponsored or Advertisement label.</p></div>
+    </section>
 
-                        <input type="text"
-                               class="form-control search-input"
-                               x-model="location"
-                               placeholder="Enter city or area">
-                    </div>
+    <section class="section-block why-section" id="about">
+        <div class="container"><div class="why-heading"><span class="section-kicker">A MORE CONSIDERED SEARCH</span><h2>Education choices deserve<br>a clearer starting point.</h2></div><div class="row g-4"><div class="col-md-4"><article class="why-card"><span class="why-number">01</span><h3>Made for the whole journey</h3><p>Explore learning at every age, from school years to professional skills.</p></article></div><div class="col-md-4"><article class="why-card"><span class="why-number">02</span><h3>Focused on Bangalore</h3><p>Look across the city and narrow your search by neighbourhood and interest.</p></article></div><div class="col-md-4"><article class="why-card"><span class="why-number">03</span><h3>Built for informed choices</h3><p>Compare useful details and connect with providers as verified profiles become available.</p></article></div></div></div>
+    </section>
 
-                    <!-- School Type -->
-                    <div class="col-lg-2 col-md-6">
-                        <label class="form-label fw-semibold">
-                            School Type
-                        </label>
+    <section class="section-block process-section"><div class="container"><div class="section-head"><div><span class="section-kicker">A SIMPLE PLACE TO START</span><h2>How BangaloreEducation.com works</h2></div></div><div class="process-row"><div><span>01</span><h3>Explore</h3><p>Choose an education type or search by interest.</p></div><div><span>02</span><h3>Shortlist</h3><p>Save profiles and compare details that matter.</p></div><div><span>03</span><h3>Connect</h3><p>Send an enquiry to a provider when contact options are available.</p></div></div></div></section>
 
-                        <select class="form-select search-input"
-                                x-model="schoolType">
-                            <option value="">All Types</option>
-                            <option>Public</option>
-                            <option>Private</option>
-                            <option>International</option>
-                        </select>
-                    </div>
+    <section class="institution-cta-section"><div class="container"><div class="institution-cta"><div><span class="section-kicker">FOR EDUCATORS & PROVIDERS</span><h2>Make your institution easier to discover.</h2><p>Register your organisation and prepare a clear, useful profile for Bangalore learners.</p></div><a class="btn btn-light btn-lg" href="{{ route('site.institution-register') }}">Register your institution <span>↗</span></a></div></div></section>
 
-                    <!-- Education Board -->
-                    <div class="col-lg-2 col-md-6">
-                        <label class="form-label fw-semibold">
-                            Education Board
-                        </label>
+    <section class="section-block contact-home" id="contact"><div class="container"><div class="section-head"><div><span class="section-kicker">GET IN TOUCH</span><h2>We’re here to help.</h2><p>Questions about discovering education or listing your institution?</p></div><a class="text-link" href="{{ route('site.contact') }}">Contact page <span>↗</span></a></div>@include('components.contact-form')</div></section>
 
-                        <select class="form-select search-input"
-                                x-model="board">
-                            <option value="">All Boards</option>
-                            <option>CBSE</option>
-                            <option>ICSE</option>
-                            <option>State Board</option>
-                            <option>IB</option>
-                        </select>
-                    </div>
-
-                    <!-- Search Button -->
-                    <div class="col-lg-2 col-md-12">
-                        <button type="submit"
-                                class="btn search-btn w-100">
-                            Search Schools
-                        </button>
-                        <button type="button"
-                                class="btn btn-outline-secondary w-100 mt-2"
-                                @click="resetSearch()">
-                            Clear Filters
-                        </button>
-                    </div>
-
-                </div>
-            </form>
-
-        </div>
-
-    </div>
-</section>
-
-<!-- Featured Schools Section -->
-
-<section class="featured-schools py-5" id="featured-schools">
-    <div class="container">
-
-        <!-- Section Heading -->
-        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
-            <div>
-                <span class="section-label">EXPLORE EDUCATION</span>
-                <h2 class="section-heading mt-2">
-                    Featured Schools
-                </h2>
-                <p class="text-secondary mb-0">
-                    Discover schools that offer great learning environments.
-                </p>
-            </div>
-
-            <a href="#schools" class="view-all-link mt-3">
-                Explore All Schools →
-            </a>
-        </div>
-
-        <!-- School Cards and Comparison -->
-        <div class="row g-4" x-data="schoolCompare">
-
-            <!-- Comparison Counter -->
-            <div class="col-12">
-                <div class="d-flex justify-content-end">
-                    <span class="text-secondary">
-                        Selected for comparison:
-                        <strong x-text="selectedSchools.length">0</strong> / 3
-                    </span>
-                </div>
-            </div>
-
-            <!-- Compare Selected Button -->
-            <div class="col-12 text-end"
-                 x-show="selectedSchools.length >= 2"
-                 x-cloak>
-
-                <button type="button"
-                        class="btn btn-dark px-4 py-2"
-                        @click="showComparison = true">
-                    Compare Selected Schools
-                </button>
-            </div>
-            <!-- No Results Message -->
-<div class="col-12 text-center py-5"
-     x-show="
-        !$store.schoolFilter.matches({
-            name: 'Example International School',
-            location: 'Bengaluru, Karnataka',
-            board: 'CBSE',
-            type: 'International'
-        })
-        &&
-        !$store.schoolFilter.matches({
-            name: 'Green Valley Public School',
-            location: 'Mysuru, Karnataka',
-            board: 'ICSE',
-            type: 'Public'
-        })
-        &&
-        !$store.schoolFilter.matches({
-            name: 'Bright Future Academy',
-            location: 'Bengaluru, Karnataka',
-            board: 'State Board',
-            type: 'Private'
-        })
-     "
-     x-cloak>
-
-    <h5 class="text-secondary">No Schools Found</h5>
-
-    <p class="text-secondary mb-0">
-        Try changing your school name, location or education board.
-    </p>
-
-</div>
-
-            <!-- School 1 -->
-            <div class="col-lg-4 col-md-6"
-                 x-show="$store.schoolFilter.matches({
-                    name: 'Example International School',
-                    location: 'Bengaluru, Karnataka',
-                    board: 'CBSE',
-                    type: 'International'
-                 })">
-
-                <div class="school-card">
-
-                    <div class="school-image school-image-one">
-                        <span class="school-tag">Featured</span>
-                    </div>
-
-                    <div class="school-card-body">
-                        <span class="school-board">CBSE BOARD</span>
-
-                        <h5>Example International School</h5>
-
-                        <p class="school-location">
-                            <span>📍</span> Bengaluru, Karnataka
-                        </p>
-
-                        <div class="school-features">
-                            <span>Smart Classrooms</span>
-                            <span>Sports</span>
-                            <span>Library</span>
-                        </div>
-
-                        <div class="school-card-footer">
-                            <a href="#" class="details-btn">View Details</a>
-
-                            <button type="button"
-                                    class="compare-btn"
-                                    @click="toggleSchool('Example International School')"
-                                    x-text="isSelected('Example International School') ? '✓ Added' : '+ Compare'">
-                            </button>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- School 2 -->
-            <div class="col-lg-4 col-md-6"
-                 x-show="$store.schoolFilter.matches({
-                    name: 'Green Valley Public School',
-                    location: 'Mysuru, Karnataka',
-                    board: 'ICSE',
-                    type: 'Public'
-                 })">
-
-                <div class="school-card">
-
-                    <div class="school-image school-image-two">
-                        <span class="school-tag">Featured</span>
-                    </div>
-
-                    <div class="school-card-body">
-                        <span class="school-board">ICSE BOARD</span>
-
-                        <h5>Green Valley Public School</h5>
-
-                        <p class="school-location">
-                            <span>📍</span> Mysuru, Karnataka
-                        </p>
-
-                        <div class="school-features">
-                            <span>Science Lab</span>
-                            <span>Transport</span>
-                            <span>Library</span>
-                        </div>
-
-                        <div class="school-card-footer">
-                            <a href="#" class="details-btn">View Details</a>
-
-                            <button type="button"
-                                    class="compare-btn"
-                                    @click="toggleSchool('Green Valley Public School')"
-                                    x-text="isSelected('Green Valley Public School') ? '✓ Added' : '+ Compare'">
-                            </button>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- School 3 -->
-            <div class="col-lg-4 col-md-6"
-                 x-show="$store.schoolFilter.matches({
-                    name: 'Bright Future Academy',
-                    location: 'Bengaluru, Karnataka',
-                    board: 'State Board',
-                    type: 'Private'
-                 })">
-
-                <div class="school-card">
-
-                    <div class="school-image school-image-three">
-                        <span class="school-tag">Featured</span>
-                    </div>
-
-                    <div class="school-card-body">
-                        <span class="school-board">STATE BOARD</span>
-
-                        <h5>Bright Future Academy</h5>
-
-                        <p class="school-location">
-                            <span>📍</span> Bengaluru, Karnataka
-                        </p>
-
-                        <div class="school-features">
-                            <span>Playground</span>
-                            <span>Activities</span>
-                            <span>Labs</span>
-                        </div>
-
-                        <div class="school-card-footer">
-                            <a href="#" class="details-btn">View Details</a>
-
-                            <button type="button"
-                                    class="compare-btn"
-                                    @click="toggleSchool('Bright Future Academy')"
-                                    x-text="isSelected('Bright Future Academy') ? '✓ Added' : '+ Compare'">
-                            </button>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- School Comparison Table -->
-            <div class="col-12 mt-4"
-                 x-show="showComparison && selectedSchools.length >= 2"
-                 x-cloak>
-
-                <div class="school-card p-4">
-
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h4 class="mb-0">School Comparison</h4>
-
-                        <button type="button"
-                                class="btn btn-outline-secondary"
-                                @click="showComparison = false">
-                            Close
-                        </button>
-                    </div>
-
-                    <div class="table-responsive">
-                        <table class="table table-bordered text-center align-middle">
-
-                            <thead class="table-light">
-                                <tr>
-                                    <th>Details</th>
-
-                                    <template x-for="school in selectedSchools" :key="school">
-                                        <th x-text="school"></th>
-                                    </template>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                <tr>
-                                    <th>Education Board</th>
-
-                                    <template x-for="school in selectedSchools" :key="school">
-                                        <td x-text="getSchoolDetails(school).board"></td>
-                                    </template>
-                                </tr>
-
-                                <tr>
-                                    <th>Location</th>
-
-                                    <template x-for="school in selectedSchools" :key="school">
-                                        <td x-text="getSchoolDetails(school).location"></td>
-                                    </template>
-                                </tr>
-
-                                <tr>
-                                    <th>Facilities</th>
-
-                                    <template x-for="school in selectedSchools" :key="school">
-                                        <td x-text="getSchoolDetails(school).facilities"></td>
-                                    </template>
-                                </tr>
-                            </tbody>
-
-                        </table>
-                    </div>
-
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-
-<!-- Why Choose EduPortal Section -->
-<section class="why-eduportal py-5" id="about">
-    <div class="container">
-
-        <!-- Heading -->
-        <div class="text-center mb-5">
-            <span class="section-label">WHY EDUPORTAL</span>
-
-            <h2 class="section-heading mt-2">
-                Making School Selection Easier
-            </h2>
-
-            <p class="text-secondary mx-auto" style="max-width: 650px;">
-                Choosing the right school is an important decision.
-                We bring useful school information together to help
-                parents make informed choices.
-            </p>
-        </div>
-
-        <!-- Features -->
-        <div class="row g-4">
-
-            <!-- Feature 1 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="benefit-card">
-                    <div class="benefit-icon">🔎</div>
-
-                    <h5>Easy School Discovery</h5>
-
-                    <p>
-                        Discover schools based on location, education
-                        board, school type and your preferences.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Feature 2 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="benefit-card">
-                    <div class="benefit-icon">⚖️</div>
-
-                    <h5>Compare Schools</h5>
-
-                    <p>
-                        Review important school information side by side
-                        to understand your available options.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Feature 3 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="benefit-card">
-                    <div class="benefit-icon">🏫</div>
-
-                    <h5>Detailed School Profiles</h5>
-
-                    <p>
-                        Explore school facilities, infrastructure,
-                        academics and other important information.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Feature 4 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="benefit-card">
-                    <div class="benefit-icon">📚</div>
-
-                    <h5>Academic Information</h5>
-
-                    <p>
-                        Understand available education boards,
-                        classes and academic programs.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Feature 5 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="benefit-card">
-                    <div class="benefit-icon">📍</div>
-
-                    <h5>Location-Based Search</h5>
-
-                    <p>
-                        Find schools in preferred cities and nearby
-                        areas to simplify your search.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Feature 6 -->
-            <div class="col-lg-4 col-md-6">
-                <div class="benefit-card">
-                    <div class="benefit-icon">🤝</div>
-
-                    <h5>Direct School Enquiries</h5>
-
-                    <p>
-                        Find school contact information and connect
-                        with institutions about admissions.
-                    </p>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-<!-- School Categories Section -->
-<section class="category-section py-5" id="categories">
-    <div class="container">
-
-        <div class="text-center mb-5">
-            <span class="section-label">EXPLORE BY CATEGORY</span>
-            <h2 class="section-heading mt-2">
-                Find Schools That Match Your Needs
-            </h2>
-            <p class="text-secondary mx-auto" style="max-width: 650px;">
-                Explore different school categories and discover
-                the right learning environment for your child.
-            </p>
-        </div>
-
-        <div class="row g-4">
-
-            <div class="col-lg-4 col-md-6">
-                <a href="#schools" class="category-card">
-                    <div class="category-icon">🧸</div>
-                    <h5>Preschool</h5>
-                    <p>Early learning and development for young children.</p>
-                    <span>Explore Schools →</span>
-                </a>
-            </div>
-
-            <div class="col-lg-4 col-md-6">
-                <a href="#schools" class="category-card">
-                    <div class="category-icon">📖</div>
-                    <h5>Primary Schools</h5>
-                    <p>Build strong foundations through quality education.</p>
-                    <span>Explore Schools →</span>
-                </a>
-            </div>
-
-            <div class="col-lg-4 col-md-6">
-                <a href="#schools" class="category-card">
-                    <div class="category-icon">🎓</div>
-                    <h5>High Schools</h5>
-                    <p>Support academic growth and essential life skills.</p>
-                    <span>Explore Schools →</span>
-                </a>
-            </div>
-
-            <div class="col-lg-4 col-md-6">
-                <a href="#schools" class="category-card">
-                    <div class="category-icon">🏫</div>
-                    <h5>Senior Secondary</h5>
-                    <p>Prepare students for higher education and future careers.</p>
-                    <span>Explore Schools →</span>
-                </a>
-            </div>
-
-            <div class="col-lg-4 col-md-6">
-                <a href="#schools" class="category-card">
-                    <div class="category-icon">🌍</div>
-                    <h5>International Schools</h5>
-                    <p>Explore globally oriented learning environments.</p>
-                    <span>Explore Schools →</span>
-                </a>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- How EduPortal Works -->
-<section class="how-it-works py-5" id="how-it-works">
-    <div class="container">
-
-        <div class="text-center mb-5">
-            <span class="section-label">SIMPLE PROCESS</span>
-            <h2 class="section-heading mt-2">
-                How EduPortal Works
-            </h2>
-            <p class="text-secondary mx-auto" style="max-width: 650px;">
-                Finding the right school for your child is easier
-                with these three simple steps.
-            </p>
-        </div>
-
-        <div class="row g-4 text-center">
-
-            <div class="col-lg-4 col-md-6">
-                <div class="process-card">
-                    <div class="process-number">01</div>
-                    <div class="process-icon">🔍</div>
-                    <h5>Search Schools</h5>
-                    <p>
-                        Search for schools using location, school type
-                        and education board.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-lg-4 col-md-6">
-                <div class="process-card">
-                    <div class="process-number">02</div>
-                    <div class="process-icon">⚖️</div>
-                    <h5>Explore & Compare</h5>
-                    <p>
-                        Explore school profiles and compare important
-                        details to understand your options.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-lg-4 col-md-6">
-                <div class="process-card">
-                    <div class="process-number">03</div>
-                    <div class="process-icon">🤝</div>
-                    <h5>Connect With Schools</h5>
-                    <p>
-                        Find school contact information and enquire
-                        about admissions.
-                    </p>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- Advertise With EduPortal -->
-<section class="school-promotion py-5" id="advertise">
-    <div class="container">
-        <div class="promotion-box">
-            <div class="row align-items-center">
-
-                <div class="col-lg-8">
-                    <span class="promotion-label">
-                        FOR SCHOOLS & INSTITUTIONS
-                    </span>
-
-                    <h2>
-                        Give Your School the Visibility It Deserves.
-                    </h2>
-
-                    <p>
-                        Showcase your school's facilities, academic
-                        programs and achievements. Help parents discover
-                        your institution and connect with your school.
-                    </p>
-
-                    <a href="#contact" class="promotion-btn">
-                        List Your School →
-                    </a>
-                </div>
-
-                <div class="col-lg-4 text-center mt-4 mt-lg-0">
-                    <div class="promotion-visual">
-                        <span>🏫</span>
-                        <h5>Grow Your School's Reach</h5>
-                        <p>Connect with parents through EduPortal.</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
-</section>
-
-
-<!-- Contact Section -->
-<section class="contact-section py-5" id="contact">
-    <div class="container">
-
-        <div class="text-center mb-5">
-            <span class="section-label">GET IN TOUCH</span>
-            <h2 class="section-heading mt-2">
-                Let's Connect
-            </h2>
-            <p class="text-secondary mx-auto" style="max-width: 600px;">
-                Have questions about EduPortal or want to list your
-                school? Send us a message.
-            </p>
-        </div>
-
-        <div class="row g-5 align-items-start">
-
-            <div class="col-lg-5">
-                <div class="contact-info">
-                    <h4>We'd Love to Hear From You</h4>
-
-                    <p>
-                        Whether you're a parent looking for the right
-                        school or a school interested in joining
-                        EduPortal, we're here to help.
-                    </p>
-
-                    <div class="contact-detail">
-                        <span>📩</span>
-                        <div>
-                            <h6>Email</h6>
-                            <p>Contact details will be added soon.</p>
-                        </div>
-                    </div>
-
-                    <div class="contact-detail">
-                        <span>🏫</span>
-                        <div>
-                            <h6>School Partnerships</h6>
-                            <p>Connect with us to showcase your institution.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-lg-7">
-                <div class="contact-form-box">
-                    <h4>Send Us a Message</h4>
-
-                    {{-- Non-JavaScript fallback feedback (server rendered) --}}
-                    @if (session('contact_success'))
-                        <div class="alert alert-success" role="alert">
-                            {{ session('contact_success') }}
-                            @if (session('contact_reference'))
-                                <br>Your reference number: <strong>{{ session('contact_reference') }}</strong>
-                            @endif
-                        </div>
-                    @endif
-                    @if (session('contact_error'))
-                        <div class="alert alert-danger" role="alert">{{ session('contact_error') }}</div>
-                    @endif
-
-                    <form action="{{ route('contact.store') }}" method="POST" novalidate
-                        x-data="contactForm" @submit.prevent="submit($el)">
-                        @csrf
-
-                        {{-- Honeypot: hidden from people, irresistible to bots --}}
-                        <div style="position:absolute;left:-9999px;" aria-hidden="true">
-                            <label for="contact-website">Leave this field empty</label>
-                            <input type="text" id="contact-website" name="website"
-                                tabindex="-1" autocomplete="off">
-                        </div>
-                        {{-- Signed render time, used for bot timing checks --}}
-                        <input type="hidden" name="form_token"
-                            value="{{ \App\Services\Contact\SpamGuard::issueToken() }}">
-
-                        {{-- Live status message (JS) --}}
-                        <div x-cloak x-show="status.message" class="alert"
-                            :class="status.type === 'success' ? 'alert-success' : 'alert-danger'"
-                            role="alert" aria-live="polite">
-                            <span x-text="status.message"></span>
-                            <template x-if="status.reference">
-                                <span><br>Your reference number:
-                                    <strong x-text="status.reference"></strong></span>
-                            </template>
-                        </div>
-
-                        <div class="row g-3">
-
-                            <div class="col-md-6">
-                                <label class="form-label" for="contact-name">Full Name</label>
-                                <input type="text" id="contact-name" name="name"
-                                    class="form-control @error('name') is-invalid @enderror"
-                                    :class="{ 'is-invalid': errors.name }"
-                                    value="{{ old('name') }}" maxlength="100" required
-                                    placeholder="Enter your name">
-                                <div class="invalid-feedback d-block" x-cloak x-show="errors.name"
-                                    x-text="errors.name"></div>
-                                @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label" for="contact-email">Email Address</label>
-                                <input type="email" id="contact-email" name="email"
-                                    class="form-control @error('email') is-invalid @enderror"
-                                    :class="{ 'is-invalid': errors.email }"
-                                    value="{{ old('email') }}" maxlength="255" required
-                                    placeholder="Enter your email">
-                                <div class="invalid-feedback d-block" x-cloak x-show="errors.email"
-                                    x-text="errors.email"></div>
-                                @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label" for="contact-phone">Phone Number (optional)</label>
-                                <input type="tel" id="contact-phone" name="phone"
-                                    class="form-control @error('phone') is-invalid @enderror"
-                                    :class="{ 'is-invalid': errors.phone }"
-                                    value="{{ old('phone') }}" maxlength="20"
-                                    placeholder="Enter your phone number">
-                                <div class="invalid-feedback d-block" x-cloak x-show="errors.phone"
-                                    x-text="errors.phone"></div>
-                                @error('phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="form-label" for="contact-category">Category</label>
-                                <select id="contact-category" name="category"
-                                    class="form-select @error('category') is-invalid @enderror"
-                                    :class="{ 'is-invalid': errors.category }" required>
-                                    <option value="">Select a category</option>
-                                    @foreach (\App\Enums\EnquiryCategory::options() as $value => $label)
-                                        <option value="{{ $value }}" @selected(old('category') === $value)>{{ $label }}</option>
-                                    @endforeach
-                                </select>
-                                <div class="invalid-feedback d-block" x-cloak x-show="errors.category"
-                                    x-text="errors.category"></div>
-                                @error('category')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                            </div>
-
-                            <div class="col-12">
-                                <label class="form-label" for="contact-subject">Subject</label>
-                                <input type="text" id="contact-subject" name="subject"
-                                    class="form-control @error('subject') is-invalid @enderror"
-                                    :class="{ 'is-invalid': errors.subject }"
-                                    value="{{ old('subject') }}" maxlength="150" required
-                                    placeholder="What is your message about?">
-                                <div class="invalid-feedback d-block" x-cloak x-show="errors.subject"
-                                    x-text="errors.subject"></div>
-                                @error('subject')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                            </div>
-
-                            <div class="col-12">
-                                <label class="form-label" for="contact-message">Message</label>
-                                <textarea id="contact-message" name="message" rows="5"
-                                    class="form-control @error('message') is-invalid @enderror"
-                                    :class="{ 'is-invalid': errors.message }"
-                                    maxlength="5000" required
-                                    placeholder="Write your message here...">{{ old('message') }}</textarea>
-                                <div class="invalid-feedback d-block" x-cloak x-show="errors.message"
-                                    x-text="errors.message"></div>
-                                @error('message')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                            </div>
-
-                            <div class="col-12">
-                                <button type="submit" class="contact-submit-btn"
-                                    :disabled="loading" :aria-busy="loading">
-                                    <span x-show="!loading">Send Message →</span>
-                                    <span x-cloak x-show="loading">Sending...</span>
-                                </button>
-                            </div>
-
-                        </div>
-                    </form>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- Footer Section -->
-<footer class="eduportal-footer">
-    <div class="container">
-
-        <div class="row g-4 py-5">
-
-            <!-- Brand -->
-            <div class="col-lg-4 col-md-6">
-                <a href="#" class="footer-brand">
-                    Edu<span>Portal.</span>
-                </a>
-
-                <p class="footer-description">
-                    Helping parents discover, explore and compare
-                    schools to make informed decisions about their
-                    child's education.
-                </p>
-            </div>
-
-            <!-- Quick Links -->
-            <div class="col-lg-2 col-md-6">
-                <h6>Quick Links</h6>
-                <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#schools">Explore Schools</a></li>
-                    <li><a href="#featured-schools">Featured Schools</a></li>
-                    <li><a href="#about">About Us</a></li>
-                </ul>
-            </div>
-
-            <!-- For Parents -->
-            <div class="col-lg-3 col-md-6">
-                <h6>For Parents</h6>
-                <ul>
-                    <li><a href="#categories">School Categories</a></li>
-                    <li><a href="#how-it-works">How It Works</a></li>
-                    <li><a href="#schools">Find a School</a></li>
-                    <li><a href="#contact">Contact Us</a></li>
-                </ul>
-            </div>
-
-            <!-- For Schools -->
-            <div class="col-lg-3 col-md-6">
-                <h6>For Schools</h6>
-                <ul>
-                    <li><a href="#advertise">Advertise With Us</a></li>
-                    <li><a href="#advertise">List Your School</a></li>
-                    <li><a href="#contact">School Enquiries</a></li>
-                </ul>
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-            <p>© 2026 EduPortal. All rights reserved.</p>
-
-            <div class="footer-bottom-links">
-                <a href="#contact">Privacy Policy</a>
-                <a href="#contact">Terms & Conditions</a>
-            </div>
-        </div>
-
-    </div>
-</footer>
-
-
-
-
-    <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-
-</body>
-</html>
+    <x-info-modal id="howBangaloreEducationWorks" title="A clearer way to explore." eyebrow="BANGALOREEDUCATION.COM" :action-href="route('site.categories')" action-label="Explore categories"><p>Start with an education category or search across Bangalore by interest and locality. Save and compare clearly labelled interface samples while provider profiles are prepared.</p><p class="mb-0">Verified institution information, reviews and admissions details will appear when connected services provide them.</p></x-info-modal>
+@endsection
